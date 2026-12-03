@@ -22,6 +22,7 @@ Een eigen voedingsapp voor op mijn iPhone, omdat bestaande apps (MyFitnessPal, F
 - Micronutriënten (vitamines, mineralen, EPA+DHA, zout) per dag en als 7-daags gemiddelde. (gebouwd, okt 2026)
 - Percentage van het doel bij kcal en macro's; balkkleur: blauw = onder het doel, groen = binnen de marge, rood = erboven. Marge kcal ±3%, macro's ±10%. (gebouwd, okt 2026)
 - Gewicht: toename groen, afname rood (gebruiker wil aankomen). (gebouwd, okt 2026)
+- Export voor coach: compact JSON-bestand (laatste 8 weken: dagtotalen vs. doel, maaltijden, supplementen, gewicht) dat de gebruiker via het deelmenu in de Google Drive-map `Coach` zet, zodat de coach (apart Claude-project) het kan lezen. (gebouwd, dec 2026)
 
 ## Gekozen aanpak
 - **Progressive Web App** (HTML/CSS/JavaScript, geen build-stap) die ik via Safari "Zet op beginscherm" gebruik.
@@ -49,7 +50,7 @@ Een eigen voedingsapp voor op mijn iPhone, omdat bestaande apps (MyFitnessPal, F
 - `js/app.js` navigatie · `js/store.js` gegevenslaag · `js/db.js` IndexedDB · `js/food.js` toevoegen/scannen/bewerken
 - `js/views/` schermen: vandaag, bibliotheek, gewicht, instellingen
 - `js/off.js` Open Food Facts · `js/nevo.js` NEVO-import (CSV of zip) · `js/scanner.js` camera · `js/chart.js` gewichtsgrafiek
-- `js/checks.js` weekcheck (vette vis/rood vlees) · `js/micros.js` scherm vitamines en mineralen
+- `js/checks.js` weekcheck (vette vis/rood vlees) · `js/micros.js` scherm vitamines en mineralen · `js/coach.js` export voor coach
 - `nevo/` staat in `.gitignore` (alleen lokaal)
 - Lokaal testen: `python -m http.server 8080` in deze map, dan http://127.0.0.1:8080
 
