@@ -29,6 +29,9 @@ Persoonlijke voedings- en gewichtstracker voor de iPhone. Gratis, zonder adverte
 ## Back-up
 Maak af en toe een back-up via **Instellingen → Back-up maken** en bewaar die in iCloud Drive. Met *Back-up terugzetten* haal je alles weer terug, bijvoorbeeld op een nieuwe telefoon.
 
+## Export voor coach
+Tik op **Instellingen → Export voor coach**, kies in het deelmenu **Drive** en zet het bestand in de map **Coach**. Doe dit bijvoorbeeld elke zondag. Het bestand bevat alleen de afgelopen 8 weken (dagtotalen, maaltijden, doelen, supplementen, gewicht), niet je hele bibliotheek.
+
 ## Bronnen
 - Barcodes en producten: [Open Food Facts](https://world.openfoodfacts.org) (ODbL)
 - Algemene producten: NEVO-online versie 2025/9.0, RIVM, Bilthoven (zelf te importeren, niet meegeleverd)

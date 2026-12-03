@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import * as db from '../db.js';
 import * as nevo from '../nevo.js';
+import { shareCoachExport, COACH_DAYS } from '../coach.js';
 import { html, toast, confirmDialog, selectOnFocus, openSheet, closeSheet } from '../ui.js';
 import { icons } from '../icons.js';
 import { esc, fmt0, fmtG, parseNum, numToInput, kcalFromMacros, today, MICROS } from '../util.js';
@@ -12,7 +13,7 @@ const DAYS = [
   { d: 5, l: 'vr' }, { d: 6, l: 'za' }, { d: 0, l: 'zo' },
 ];
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 
 export async function renderSettings(root, app) {
   const s = await store.getSettings();
@@ -160,6 +161,22 @@ export async function renderSettings(root, app) {
     }
   });
   root.append(backupCard);
+
+  // --- Export voor coach ---
+  const coachCard = html(`<div class="card">
+    <h2 class="card-title">Export voor coach</h2>
+    <p class="hint">Een klein bestand met je dagtotalen, maaltijden, doelen, supplementen en gewicht van de afgelopen ${COACH_DAYS / 7} weken. Kies in het deelmenu <b>Drive</b> en zet het in je map <b>Coach</b>.</p>
+    <button class="btn primary block" data-a="coach">Export voor coach</button>
+  </div>`);
+  coachCard.querySelector('[data-a="coach"]').onclick = async () => {
+    try {
+      const res = await shareCoachExport();
+      if (res === 'downloaded') toast('Export gedownload');
+    } catch (err) {
+      toast(err.message || 'Export mislukt.', { error: true });
+    }
+  };
+  root.append(coachCard);
 
   // --- Over ---
   root.append(
